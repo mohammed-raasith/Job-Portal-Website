@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobPoint - Find Your Dream Job</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">JobPoint</a>
+                <div class="hamburger">
+                    <span>&#9776;</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="jobs.html">Jobs</a></li>
+                    <li><a href="post-job.html">Post a Job</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li id="auth-link"><a href="login.html">Login / Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero"
+        style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); padding: 6rem 0; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 1.5rem; color: #0f172a;">Find Your Dream Job Today</h1>
+            <p
+                style="font-size: 1.25rem; color: #475569; margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Connect with top employers and discover opportunities that match your skills and aspirations.
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="jobs.html" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Browse
+                    Jobs</a>
+                <a href="post-job.html" class="btn btn-outline" style="padding: 1rem 2rem; font-size: 1.1rem;">Post a
+                    Job</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Jobs Section -->
+    <section class="featured-jobs" style="padding: 5rem 0;">
+        <div class="container">
+            <h2 class="section-title">Featured Opportunities</h2>
+            <div id="featured-jobs-container" class="job-grid">
+                <!-- Jobs will be injected here via JS -->
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="jobs.html" class="btn btn-outline">View All Jobs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JobPoint</h3>
+                    <p style="color: #94a3b8; margin-bottom: 1rem;">Making job searching easy and efficient for
+                        everyone.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="jobs.html">Browse Jobs</a></li>
+                        <li><a href="post-job.html">Post a Job</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li>Email: support@jobpoint.com</li>
+                        <li>Phone: +1 (555) 123-4567</li>
+                        <li>Address: 123 Job Street, Tech City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 JobPoint. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Specific script for Home Page to load featured jobs
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('featured-jobs-container');
+            const jobs = JSON.parse(localStorage.getItem('jobs')) || [];
+
+            // Show only first 3 jobs
+            const featured = jobs.slice(0, 3);
+
+            if (featured.length === 0) {
+                container.innerHTML = '<p>No jobs found.</p>';
+                return;
+            }
+
+            featured.forEach(job => {
+                const card = document.createElement('div');
+                card.className = 'job-card';
+                card.innerHTML = `
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">${job.title}</h3>
+                            <span class="company-name">${job.company}</span>
+                        </div>
+                    </div>
+                    <div class="job-tags">
+                        <span class="tag">${job.type}</span>
+                    </div>
+                    <div class="job-location">
+                        <span>📍</span> ${job.location}
+                    </div>
+                    <div class="job-footer">
+                        <button class="btn btn-primary btn-apply" onclick="alert('Application functionality coming soon!')">Apply Now</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        });
+    </script>
+</body>
+
+</html>
